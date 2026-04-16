@@ -235,8 +235,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               e.stopPropagation();
               setMobileMenuOpen(!mobileMenuOpen);
             }}
-            className="md:hidden p-2 hover:bg-slate-100 rounded-full transition-colors"
+            className="md:hidden p-2 hover:bg-slate-100 rounded-full transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
             aria-label="Toggle menu"
+            title="Toggle menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

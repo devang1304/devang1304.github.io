@@ -94,7 +94,9 @@ export default function Home() {
                   href="https://github.com/devang1304"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-3 bg-white border-2 border-black rounded-full transition-all duration-150 ease-out shadow-[2px_2px_0px_#000] hover:bg-black hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000]"
+                  aria-label="GitHub Profile"
+                  title="GitHub Profile"
+                  className="group p-3 bg-white border-2 border-black rounded-full transition-all duration-150 ease-out shadow-[2px_2px_0px_#000] hover:bg-black hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000] focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
                 >
                   <Github
                     size={24}
@@ -105,7 +107,9 @@ export default function Home() {
                   href="https://linkedin.com/in/devang1304"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-3 bg-white border-2 border-black rounded-full transition-all duration-150 ease-out shadow-[2px_2px_0px_#000] hover:bg-[#0077b5] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000]"
+                  aria-label="LinkedIn Profile"
+                  title="LinkedIn Profile"
+                  className="group p-3 bg-white border-2 border-black rounded-full transition-all duration-150 ease-out shadow-[2px_2px_0px_#000] hover:bg-[#0077b5] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000] focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
                 >
                   <Linkedin
                     size={24}
@@ -114,7 +118,9 @@ export default function Home() {
                 </a>
                 <a
                   href="mailto:devangdhanuka@gmail.com"
-                  className="group p-3 bg-white border-2 border-black rounded-full transition-all duration-150 ease-out shadow-[2px_2px_0px_#000] hover:bg-red-500 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000]"
+                  aria-label="Email Me"
+                  title="Email Me"
+                  className="group p-3 bg-white border-2 border-black rounded-full transition-all duration-150 ease-out shadow-[2px_2px_0px_#000] hover:bg-red-500 hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#000] focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
                 >
                   <Mail
                     size={24}
