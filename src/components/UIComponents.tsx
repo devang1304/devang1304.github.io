@@ -428,8 +428,9 @@ export const TimelineCard = ({
                   e.stopPropagation();
                   setIsExpanded(false);
                 }}
-                className="absolute top-3 right-3 p-1.5 bg-slate-100 hover:bg-slate-200 rounded-full border-2 border-black shadow-[2px_2px_0px_#2d2d2d] hover:shadow-[3px_3px_0px_#2d2d2d] active:shadow-[1px_1px_0px_#2d2d2d] active:translate-y-0.5 transition-all z-10"
+                className="absolute top-3 right-3 p-1.5 bg-slate-100 hover:bg-slate-200 rounded-full border-2 border-black shadow-[2px_2px_0px_#2d2d2d] hover:shadow-[3px_3px_0px_#2d2d2d] active:shadow-[1px_1px_0px_#2d2d2d] active:translate-y-0.5 transition-all z-10 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
                 aria-label="Close"
+                title="Close"
               >
                 <X size={16} />
               </button>
