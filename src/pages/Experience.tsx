@@ -1,10 +1,6 @@
 import React, { useEffect } from "react";
 import { Briefcase } from "lucide-react";
-import {
-  SectionTitle,
-  YearMarker,
-  TimelineCard,
-} from "../components/UIComponents";
+import { SectionTitle, TimelineCard } from "../components/UIComponents";
 import { experienceData, educationData, personalData } from "../data/content";
 
 export default function Experience() {
@@ -18,7 +14,7 @@ export default function Experience() {
     ...personalData.map((d) => ({ ...d, type: "personal" as const })),
   ].sort((a, b) => {
     const getDate = (item: any) => {
-      const dateStr = (item.period || item.date).split("--")[0].trim();
+      const dateStr = (item.period || item.date || "").split("--")[0].trim();
       const parts = dateStr.split(" ");
 
       // Handle single-word dates like "2024"

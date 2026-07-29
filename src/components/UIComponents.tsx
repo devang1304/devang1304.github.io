@@ -1,10 +1,5 @@
 import React from "react";
 import {
-  Briefcase,
-  GraduationCap,
-  User,
-  Ticket,
-  Plane,
   Heart,
   Car,
   Mountain,
@@ -132,26 +127,6 @@ export const SectionTitle = ({
     <h2 className="text-3xl md:text-4xl font-bold text-slate-800 underline decoration-wavy decoration-blue-400 underline-offset-4 font-hand transition-colors group-hover:text-blue-600">
       {title}
     </h2>
-  </div>
-);
-
-export const SkillTag = ({
-  children,
-  rotate,
-}: {
-  children: React.ReactNode;
-  rotate: string;
-}) => (
-  <div
-    className="bg-yellow-200 px-4 py-1 font-hand text-lg font-bold transition-transform duration-150 ease-in-out hover:scale-110 hover:z-10 active:scale-105"
-    style={{
-      border: "2px solid #2d2d2d",
-      boxShadow: "2px 2px 0px #2d2d2d",
-      borderRadius: "255px 15px 225px 15px / 15px 225px 15px 255px",
-      transform: `rotate(${rotate})`,
-    }}
-  >
-    {children}
   </div>
 );
 
