@@ -1,29 +1,45 @@
-export const experienceData = [
-  // {
-  //   role: "Making AI Explain Its Dark Secrets",
-  //   company: "Rochester Institute of Technology",
-  //   period: "Oct 2024 -- Dec 2025",
-  //   location: "Rochester, NY",
-  //   note: "Building PROVEX — an XAI framework that makes intrusion detection systems actually explain WHY they flagged something as suspicious. Because 'trust me bro' isn't a valid security protocol. Working with temporal graphs, GNNs, and occasionally questioning if the AI is smarter than me.",
-  //   details: [],
-  // },
+import type {
+  Experience,
+  Education,
+  Project,
+  Publication,
+  PersonalEvent,
+} from "../types";
+
+export const experienceData: Experience[] = [
+  {
+    role: "Turning Machine Specs into Sales Leads",
+    company: "Contract Engineering — Startup Client",
+    period: "Jun 2026 -- Present",
+    location: "Remote",
+    note: "Building an intent-based lead-generation pipeline as an independent contract engineer: multi-engine search orchestration, LLM-based lead qualification, immutable audit logs, and human-in-the-loop verification. Same system as the project card on the home page — this is the day job it grew into.",
+    details: [],
+  },
+  {
+    role: "Making AI Explain Its Dark Secrets",
+    company: "Rochester Institute of Technology",
+    period: "Oct 2024 -- Dec 2025",
+    location: "Rochester, NY",
+    note: "Built PROVEX — an XAI framework that makes intrusion detection systems explain WHY they flagged something as suspicious. Because 'trust me bro' isn't a valid security protocol. Crunched 65M+ security events from DARPA's dataset, cut alert triage from hours to sub-seconds, and published two peer-reviewed papers to prove it.",
+    details: [],
+  },
   {
     role: "Cloud Whisperer & Security Guardian",
     company: "Netwoven Inc.",
     period: "Aug 2020 -- Jun 2023",
     location: "Kolkata, India",
-    note: "Spent 3 years making sure 5,000+ users couldn't accidentally (or intentionally) break things. Built zero-trust architectures, automated security policies, and became the person everyone called at 2 AM when something went wrong. Spoiler: It was usually DNS.",
+    note: "Spent 3 years making sure 20,000+ users across 10+ enterprise clients couldn't accidentally (or intentionally) break things. Built zero-trust architectures, migrated companies to Azure, turned a 48-hour approval process into a 5-second one, and became the person everyone called at 2 AM when something went wrong. Spoiler: It was usually DNS.",
     details: [],
   },
 ];
 
-export const educationData = [
+export const educationData: Education[] = [
   {
     degree: "Mastering Build, Deploy, Scale!",
     school: "Rochester Institute of Technology",
     period: "Aug 2023 -- Dec 2025",
     location: "Rochester, NY",
-    note: "Where I learned that 'data science' is 80% cleaning data and 20% convincing people that your model isn't just guessing. Currently surviving Rochester winters while building AI that explains itself. GPA: Caffeinated.",
+    note: "Where I learned that 'data science' is 80% cleaning data and 20% convincing people that your model isn't just guessing. Survived Rochester winters while building AI that explains itself. GPA: Caffeinated.",
   },
   {
     degree: "Hello World!",
@@ -34,13 +50,27 @@ export const educationData = [
   },
 ];
 
-export const projectsData = [
+export const projectsData: Project[] = [
   {
-    title: "Generative Transformer Model (nanoGPT)",
-    tech: "Python, PyTorch, CUDA, Transformer",
-    period: "Jul 2025 -- Jan 2026",
-    link: "https://github.com/devang1304/nanoGPT",
-    desc: "Built a decoder-only Transformer from scratch in PyTorch, implementing Multi-Head Self-Attention, LayerNorm, and Residual Connections to reproduce GPT-2. Implemented full pre-training loop on large-scale text data with AdamW optimization.",
+    title: "Lead Search Framework — Contract Engineering",
+    tech: "Python, Search APIs, LLM Classification, HITL",
+    period: "Jun 2026 -- Present",
+    isPrivate: true,
+    desc: "Intent-based lead-generation pipeline for a startup client, replacing static keyword search: multi-engine orchestration (Tavily, Exa, Brave) across geo-tiers, LLM-based 6-category lead qualification, immutable per-run audit logs, human-in-the-loop lead verification, and board-grade PDF/Excel deliverables — 320+ deduplicated leads per run.",
+  },
+  {
+    title: "Deep Research — On-Device Agentic AI",
+    tech: "Python, LangGraph, vLLM-Metal, SearXNG",
+    period: "Jun 2026 -- Present",
+    link: "https://github.com/devang1304/deep-research-agentic-ai",
+    desc: "Rebuilding frontier deep-research architecture fully on-device (Apple Silicon): a ReAct loop with renewable context, parallel subagent orchestration, test-time scaling, citation validation, and local RAG — zero cloud calls, zero data egress, backed by 66 unit tests and CI.",
+  },
+  {
+    title: "minimal-gpt — GPT-2 From Scratch",
+    tech: "Python, PyTorch, CUDA, DDP",
+    period: "Jan 2026 -- Present",
+    link: "https://github.com/devang1304/minimal-gpt",
+    desc: "Building a 124M-parameter GPT-2-class transformer from scratch — tokenizer, self-attention, transformer blocks, and the full pretraining loop — then scaling it with a multi-GPU pipeline (PyTorch DDP, Flash Attention, mixed precision).",
   },
   {
     title: "PROVEX — Explainable Intrusion Detection",
@@ -54,46 +84,26 @@ export const projectsData = [
     tech: "LiteLLM, Vertex AI, Streamlit",
     period: "Sep 2025 -- Dec 2025",
     link: "https://github.com/devang1304/threat-synthesis",
-    desc: "Built a comprehensive evaluation framework benchmarking LLMs (Gemini, GPT-4, Llama 3) on 8 cybersecurity tasks: MITRE ATT&CK mapping, IOC extraction, CVSS scoring, threat intel summarization.",
+    desc: "Built a model-agnostic evaluation framework benchmarking 6+ LLMs across 1,000+ security prompt scenarios — MITRE ATT&CK mapping, IOC extraction, CVSS scoring — with an interactive executive dashboard that cut model selection from weeks to hours.",
   },
   {
-    title: "Financial Management Hub — Serverless AWS",
-    tech: "AWS Amplify, Lambda, DynamoDB, Terraform, Plaid API",
-    period: "Feb 2025 -- Apr 2025",
+    title: "sec-llm-bench — CTI Benchmark for LLMs",
+    tech: "Python, CTIBench, OpenAI, Vertex AI, Bedrock",
+    period: "Aug 2025 -- Present",
+    link: "https://github.com/devang1304/sec-llm-bench",
+    desc: "Provider-agnostic harness running the CTIBench (NeurIPS 2024) threat-intelligence suite against hosted LLMs — 8 models and ~36 hours of inference so far across knowledge MCQs, CVE→CWE mapping, CVSS scoring, and ATT&CK technique extraction, scored with the paper's own metrics.",
+  },
+  {
+    title: "FiscAI — Serverless Personal Finance",
+    tech: "AWS Lambda, Terraform, Plaid, Textract, Lex, Bedrock",
+    period: "Feb 2025 -- May 2025",
     link: "https://github.com/fiscai-labs/FiscAI",
     isPrivate: true,
-    desc: "Developed a serverless financial tracking app with Plaid API for bank linking and OpenAI API for NLP expense insights. 99.99% availability with auto-scaling infrastructure.",
-  },
-  {
-    title: "Travel Itinerary Planner — Google ADK Agents",
-    tech: "Google ADK, Vertex AI, BigQuery",
-    period: "May 2025 -- Jun 2025",
-    link: "https://github.com/devang1304/adk-travel-agent",
-    desc: "Built intelligent multi-agent system with specialized agents for preference ingestion, attraction ranking, route optimization, and budget tracking using graph-based orchestration.",
+    desc: "AI-enhanced serverless personal-finance platform on AWS: Plaid bank linking, Textract receipt OCR, a Lex chatbot, and Bedrock (Claude) financial insights over Lambda + DynamoDB + Cognito, deployed one-click via Terraform and GitHub Actions — with a white paper and user guide.",
   },
 ];
 
-export const publicationsData = [
-  {
-    title:
-      "Survey Perspective: The Role of Explainable AI in Threat Intelligence",
-    authors: "Nidhi Rastogi, Devang Dhanuka, et al.",
-    link: "https://www.arxiv.org/abs/2503.02065v1",
-    desc: "Comprehensive survey on integrating XAI methodologies into SOC workflows for improved analyst trust.",
-  },
-  {
-    title:
-      "Too Much to Trust? Measuring Security Impacts of Explainability in AI-Driven SOCs",
-    authors: "Nidhi Rastogi, Devang Dhanuka, et al.",
-    link: "https://arxiv.org/abs/2503.02065",
-    desc: "Evaluates how different explanation types affect analyst trust and decision-making efficiency.",
-  },
-  {
-    title: "Impact of LLMs on Team Collaboration in Software Development",
-    authors: "Devang Dhanuka",
-    link: "https://arxiv.org/abs/2510.08612",
-    desc: "Investigates how LLMs affect team dynamics and code quality in software development.",
-  },
+export const publicationsData: Publication[] = [
   {
     title:
       "PROVEX: Enhancing SOC Analyst Trust with Explainable Provenance-Based IDS",
@@ -101,28 +111,22 @@ export const publicationsData = [
     link: "https://arxiv.org/abs/2512.18199",
     desc: "XAI framework for temporal graph-based IDS with 3-5s average explanation overhead per event.",
   },
+  {
+    title:
+      "Too Much to Trust? Measuring the Security and Cognitive Impacts of Explainability in AI-Driven SOCs",
+    authors: "Nidhi Rastogi, Shirid Pant, Devang Dhanuka, Amulya Saxena, Pranjal Mairal",
+    link: "https://arxiv.org/abs/2503.02065",
+    desc: "Mixed-methods study (248 analysts, 24 interviews) on how explanation types affect analyst trust, triage efficiency, and cognitive load in AI-driven SOCs.",
+  },
+  {
+    title: "Impact of LLMs on Team Collaboration in Software Development",
+    authors: "Devang Dhanuka",
+    link: "https://arxiv.org/abs/2510.08612",
+    desc: "Investigates how LLMs affect team dynamics and code quality in software development.",
+  },
 ];
 
-export const importantSkills = [
-  "Python",
-  "PyTorch",
-  "TensorFlow",
-  "PyG",
-  "LangChain",
-  "LiteLLM",
-  "Hugging Face",
-  "Streamlit",
-  "Docker",
-  "Kubernetes",
-  "Terraform",
-  "AWS",
-  "GCP",
-  "Azure",
-  "SQL",
-  "FastAPI",
-];
-
-export const personalData = [
+export const personalData: PersonalEvent[] = [
   {
     title: "Living the F1 Dream at Silverstone",
     category: "Motorsports",
@@ -145,28 +149,6 @@ export const personalData = [
       src: "/coldplay.jpeg",
     },
   },
-  // {
-  //   title: "Caribbean Reset Button",
-  //   category: "Travel",
-  //   date: "Dec 2024",
-  //   location: "Tulum, Mexico",
-  //   note: "Escaped the Rochester winter for Tulum's turquoise waters. Days spent exploring cenotes and Mayan ruins, nights watching the sunset with a piña colada in hand. The ultimate year-end escape.",
-  //   media: {
-  //     type: "image",
-  //     src: "/mexico.jpeg",
-  //   },
-  // },
-  // {
-  //   title: "Chasing Pacific Sunsets",
-  //   category: "Road Trip",
-  //   date: "Summer 2024",
-  //   location: "Portland to San Francisco",
-  //   note: "1,000 miles down the Pacific Coast with the windows down and zero schedule. Oregon's rugged coastline, towering redwoods, and finally crossing the Golden Gate at sunset. Pure freedom on Highway 101.",
-  //   media: {
-  //     type: "image",
-  //     src: "/bridge.jpeg",
-  //   },
-  // },
   {
     title: "Into the World's Largest Cave",
     category: "Adventure",

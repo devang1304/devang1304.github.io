@@ -14,7 +14,7 @@
 | **Portfolio** | [devang1304.github.io](https://devang1304.github.io)                  |
 | **LinkedIn**  | [linkedin.com/in/devang1304](https://www.linkedin.com/in/devang1304/) |
 | **GitHub**    | [github.com/devang1304](https://github.com/devang1304)                |
-| **Location**  | Rochester, NY (open to relocation)                                    |
+| **Location**  | Atlanta, GA (open to relocation)                                      |
 
 ---
 
@@ -82,7 +82,9 @@
 
 ##### Microsoft 365 Enterprise Migrations
 
-- Led **Microsoft 365 tenant migrations for 5,000+ users** with 99.9% uptime
+- Advised **10+ enterprise clients** on M&A tenant consolidations, on-prem-to-Azure, and cross-cloud migrations for **1,000+ users per project**; sustained 99% uptime and <0.1% incident rate
+- Directed Zero-Trust identity security strategies (Entra ID, MFA, Conditional Access) for **20,000+ global users**
+- Modernized a **3M+ drawing IP database** for a Fortune 500 semiconductor leader; secured external supply chain access and automated a 48-hour approval process to <5 seconds
 - Implemented enterprise security controls:
   - **Microsoft Information Protection (MIP):** Data classification and labeling
   - **Data Loss Prevention (DLP):** Policy enforcement for sensitive data
@@ -150,34 +152,39 @@ Built a comprehensive evaluation framework benchmarking Large Language Models (L
 
 ---
 
-### Financial Management Hub — Serverless AWS Application
+### FiscAI — Serverless Personal Finance Platform
 
-**Duration:** February 2025 – April 2025  
-**Technologies:** AWS (Amplify, Lambda, DynamoDB, API Gateway), Terraform, Docker, GitHub Actions, Plaid API, OpenAI API
+**Duration:** February 2025 – May 2025  
+**Technologies:** AWS (Amplify, Lambda, DynamoDB, API Gateway, Cognito, Textract, Lex, Bedrock), Terraform, GitHub Actions, Plaid API  
+**Repo:** `fiscai-labs/FiscAI` (private) — white paper + user guide included
 
 #### Description:
 
-Developed a serverless financial tracking application with automated expense insights.
+AI-enhanced, fully-serverless personal-finance platform with receipt OCR, a conversational assistant, and LLM-generated financial insights.
 
 #### Key Features:
 
 - **Serverless architecture** using AWS Amplify, Lambda, and DynamoDB
 - **Plaid API integration** for secure bank account linking and transaction retrieval
-- **OpenAI API integration** for natural language expense categorization and insights
-- **99.99% availability** through auto-scaling infrastructure
-- **Infrastructure-as-Code** using Terraform for reproducible deployments
-- **CI/CD pipeline** with Docker containerization and GitHub Actions
+- **Amazon Textract** for receipt OCR and automated expense extraction
+- **Amazon Lex** chatbot for natural-language spending queries
+- **Amazon Bedrock (Claude)** for financial advice and expense insights
+- **Infrastructure-as-Code** using Terraform with one-click GitHub Actions deploys
 
 #### Technical Details:
 
-- **AWS Services:** Amplify, Lambda, DynamoDB, API Gateway, CloudWatch, S3
+- **AWS Services:** Amplify, Lambda, DynamoDB, API Gateway, CloudWatch, S3, Cognito, Textract, Lex, Bedrock
 - **Authentication:** AWS Cognito
-- **Infrastructure:** Terraform, Docker, GitHub Actions
-- **APIs:** Plaid (financial data), OpenAI (NLP)
+- **Infrastructure:** Terraform, GitHub Actions
+- **APIs:** Plaid (financial data), Bedrock Claude (insights)
+
+> Note: an "99.99% availability" figure appeared in earlier versions of this doc; it is unsubstantiated (no uptime monitoring was in place) and should not be used in resumes.
 
 ---
 
 ### Travel Itinerary Planner — Google ADK Multi-Agent System
+
+_(Archived — removed from the portfolio site July 2026; commodity agent-framework demo. Kept here for tailoring only.)_
 
 **Duration:** May 2025 – June 2025  
 **Technologies:** Google ADK (Agent Development Kit), Vertex AI, BigQuery, LangChain
@@ -209,30 +216,103 @@ Built an intelligent multi-agent planning system for automated travel itinerary 
 
 ---
 
+### Lead Search Framework — Intent-Based Lead Generation (Contract)
+
+**Duration:** June 2026 – Present  
+**Technologies:** Python, Tavily / Exa / Brave search APIs, LLM classification, openpyxl, XeLaTeX, Airtable  
+**Client:** startup contract engagement (private repo)
+
+#### Description:
+
+Intent-based lead-generation pipeline replacing static keyword search for a heavy/advanced industrial machinery manufacturer: turns technical machine specs into buyer-side search intent, qualifies discovered companies, and produces board-grade deliverables.
+
+#### Key Features:
+
+- **Multi-engine orchestration** across three search APIs, parameterized by geography tier and industry vertical (267-term curated query map)
+- **LLM-based lead qualification** into a 6-category taxonomy; 320+ deduplicated leads per run
+- **Immutable audit logging** — raw per-engine output plus a run manifest (term-map hash, providers, tiers) written before the first query, enabling versioning and re-processing
+- **Human-in-the-loop verification** — reviewer workbook establishing ground truth before outreach
+- **McKinsey-style reporting** — XeLaTeX PDF + Excel deliverables
+- **CI discipline:** 27 test files, 93% coverage gate (measured 94.9%)
+
+---
+
+### Deep Research — On-Device Agentic AI
+
+**Duration:** June 2026 – Present  
+**Technologies:** Python, LangGraph, vLLM-Metal (Qwen2.5-7B MLX), SearXNG, ChromaDB, Playwright, FastAPI
+
+#### Description:
+
+Reproduction of frontier deep-research agent architecture running entirely on Apple Silicon — zero cloud API calls, zero data egress.
+
+#### Key Features:
+
+- **ReAct loop with renewable context** (workspace reconstruction between rounds) plus a legacy linear engine retained for A/B comparison
+- **Parallel subagent orchestration** via LangGraph `Send` fan-out; test-time scaling ("heavy") mode
+- **Deterministic citation validation** — strips links never actually retrieved
+- **Local RAG** over a private document corpus (Chroma + sentence-transformers)
+- **66 unit tests**, ruff/mypy/pytest CI on macOS runners
+
+---
+
+### sec-llm-bench — CTI Benchmark Harness for LLMs
+
+**Duration:** August 2025 – Present  
+**Technologies:** Python, pandas, CTIBench (NeurIPS 2024), OpenAI, Vertex AI, GCP AI Platform, Hugging Face, AWS Bedrock
+
+#### Description:
+
+Provider-agnostic harness that runs the CTIBench threat-intelligence suite against any hosted LLM and scores it with the paper's own metrics.
+
+#### Key Features:
+
+- **Five CTI task families:** knowledge MCQs, CVE→CWE mapping (RCM), CVSS severity estimation (VSP), ATT&CK technique extraction (ATE), threat-actor attribution (TAA)
+- **Thin provider connectors** emitting response CSVs; one provider-blind evaluator does all scoring
+- **8 models benchmarked**, ~36 hours of inference to date
+- **Real findings:** e.g. extreme-conservatism behavior — one model scored ATE precision 0.71 with recall 0.04
+- Metric implementations include CVSS v3 vector parsing and alias/related-graph resolution for attribution
+
+---
+
+### minimal-gpt — GPT-2-Class Transformer From Scratch
+
+**Duration:** January 2026 – Present  
+**Technologies:** Python, PyTorch, CUDA/MPS, DDP, Flash Attention
+
+#### Description:
+
+From-scratch implementation of a GPT-2-class decoder-only transformer, built to study LLM internals end to end rather than to use a library.
+
+#### Key Features:
+
+- Hand-implemented tokenizer, causal self-attention, MLP, transformer blocks, and full pretraining loop
+- Multi-GPU pretraining pipeline (PyTorch DDP, Flash Attention via scaled dot-product attention, mixed precision)
+- Test suite covering attention math and model construction
+
+> Status note (July 2026): implementation is in progress — the repo is a structured scaffold with tests, not yet a trained model. Do not describe it as complete or cite performance metrics until a training run with retained artifacts exists.
+
+---
+
 ## Publications
 
-### 1. Survey Perspective: The Role of Explainable AI in Threat Intelligence
+### 1. Too Much to Trust? Measuring the Security and Cognitive Impacts of Explainability in AI-Driven SOCs
 
-- **Authors:** Nidhi Rastogi, Devang Dhanuka, et al.
-- **Link:** [arXiv:2503.02065v1](https://www.arxiv.org/abs/2503.02065v1)
-- **Summary:** Comprehensive survey study on integrating Explainable AI (XAI) methodologies into Security Operations Center (SOC) workflows. Analyzes current XAI techniques, their applicability to threat detection, and provides recommendations for improving analyst trust through transparency.
-
-### 2. Too Much to Trust? Measuring the Security and Cognitive Impacts of Explainability in AI-Driven SOCs
-
-- **Authors:** Nidhi Rastogi, Devang Dhanuka, et al.
+- **Authors:** Nidhi Rastogi, Shirid Pant, Devang Dhanuka, Amulya Saxena, Pranjal Mairal
 - **Link:** [arXiv:2503.02065](https://arxiv.org/abs/2503.02065)
+- **Note:** v1 (Mar 2025) was titled "Survey Perspective: The Role of Explainable AI in Threat Intelligence"; the paper was retitled in v2 (Jul 2025). Same arXiv record — do NOT list them as two separate publications.
 - **Summary:** Evaluates the impact of explainability methods on analyst trust, decision-making efficiency, and cognitive load in AI-driven Security Operations Centers. Presents empirical findings on how different explanation types affect human factors in cybersecurity.
 
-### 3. Impact of LLMs on Team Collaboration in Software Development
+### 2. Impact of LLMs on Team Collaboration in Software Development
 
 - **Authors:** Devang Dhanuka
 - **Link:** [arXiv:2510.08612](https://arxiv.org/abs/2510.08612)
 - **Summary:** Investigates how Large Language Models affect team dynamics, code quality, and collaboration patterns in software development environments.
 
-### 4. PROVEX: Enhancing SOC Analyst Trust with Explainable Provenance-Based IDS
+### 3. PROVEX: Enhancing SOC Analyst Trust with Explainable Provenance-Based IDS
 
 - **Authors:** Devang Dhanuka, Nidhi Rastogi
-- **Link:** [arXiv:2507.08351](https://arxiv.org/submit/7083516/view)
+- **Link:** [arXiv:2512.18199](https://arxiv.org/abs/2512.18199)
 - **Code:** [github.com/devang1304/provex](https://github.com/devang1304/provex.git)
 - **Summary:** Presents a comprehensive XAI framework for temporal graph-based intrusion detection systems (IDS), implementing post-hoc explanations on KAIROS. Adapts three GNN explanation methods (GraphMask, GNNExplainer, VA-TGExplainer) to temporal provenance context, producing human-interpretable representations of anomalous behavior with 3-5 seconds average explanation overhead per event.
 
@@ -293,7 +373,10 @@ Built an intelligent multi-agent planning system for automated travel itinerary 
 
 ## Certifications & Training
 
-_(Add relevant certifications here)_
+- **AWS Certified Cloud Practitioner**
+- **Anthropic Academy** — Claude API, MCP
+- **Anthropic CCA-F** _(in progress)_
+- **AWS Solutions Architect Associate** _(in progress)_
 
 ---
 
@@ -308,7 +391,7 @@ _(Add relevant certifications here)_
 
 ### Professional
 
-- **Enterprise-scale experience** working with 5,000+ user environments
+- **Enterprise-scale experience** across 10+ enterprise clients and 20,000+ user environments
 - **Proven cost optimization** achieving 20-30% cloud spend reduction
 - **Automation mindset** reducing manual operations by 40%
 - **Client-facing skills** through PoCs, deployments, and training
@@ -339,11 +422,12 @@ When customizing for specific roles, emphasize:
 
 ## Availability
 
-- **Graduation:** December 2025
-- **Work Authorization:** F-1 OPT eligible (STEM extension available)
-- **Open to:** Full-time, Internship
-- **Location Preference:** Open to relocation; remote-friendly
+- **Graduated:** December 2025 (MS in Data Science, RIT)
+- **Current:** Contract engineering for a startup client (Lead Search Framework, Jun 2026 – present); seeking full-time AI & MLOps roles
+- **Work Authorization:** F-1 OPT (STEM extension available)
+- **Open to:** Full-time
+- **Location Preference:** Atlanta, GA; open to relocation; remote-friendly
 
 ---
 
-_Last Updated: December 2025_
+_Last Updated: July 2026_

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import {
   Download,
@@ -14,17 +14,12 @@ import {
 } from "lucide-react";
 import {
   HandButton,
-  SkillTag,
   SectionTitle,
   DoodleCard,
   StickyNote,
 } from "../components/UIComponents";
 import { FadeInOnScroll } from "../components/AnimationUtils";
-import {
-  projectsData,
-  publicationsData,
-  importantSkills,
-} from "../data/content";
+import { projectsData, publicationsData } from "../data/content";
 
 export default function Home() {
   const location = useLocation();
@@ -135,6 +130,9 @@ export default function Home() {
               <img
                 src="./profile.jpeg"
                 alt="Devang Dhanuka"
+                width={853}
+                height={640}
+                decoding="async"
                 className="w-full h-full object-cover border-4 border-black bg-white"
                 style={{
                   borderRadius: "60% 40% 30% 70% / 60% 30% 70% 40%",
@@ -156,7 +154,7 @@ export default function Home() {
           <p>
             I'm a{" "}
             <span className="font-bold text-blue-600">
-              Data Science & AI professional
+              Cloud Engineer & ML Researcher
             </span>{" "}
             with a Master's from{" "}
             <span className="font-bold">Rochester Institute of Technology</span>
@@ -186,31 +184,28 @@ export default function Home() {
           </p>
 
           <p>
-            Most recently, I researched{" "}
+            At RIT, I researched{" "}
             <span className="font-bold text-purple-600">
               Explainable AI for Intrusion Detection Systems
             </span>{" "}
             — teaching AI to explain itself so security analysts can actually
-            trust its decisions. Now, I'm looking for opportunities in{" "}
+            trust its decisions. These days, I'm building an{" "}
+            <span className="font-bold">LLM-powered lead-generation engine</span>{" "}
+            for a startup as a contract engineer, while looking for full-time
+            opportunities in{" "}
             <span className="font-bold text-blue-600">AI & MLOps</span> where I
             can build and deploy intelligent systems at scale.
           </p>
+
+          <p>
+            On the credentials shelf:{" "}
+            <span className="font-bold">AWS Certified Cloud Practitioner</span>{" "}
+            (Solutions Architect Associate in progress), plus{" "}
+            <span className="font-bold">Anthropic Academy</span> training on the
+            Claude API & MCP.
+          </p>
         </div>
       </section>
-
-      {/* --- SKILLS SUBSECTION --- */}
-      {/* <section id="skills" className="mb-32 text-center">
-        <div className="flex flex-wrap justify-center items-center gap-4 max-w-4xl mx-auto">
-          {importantSkills.map((skill, i) => (
-            <SkillTag
-              key={skill}
-              rotate={`${(i % 2 === 0 ? 1 : -1) * (1 + (i % 4))}deg`}
-            >
-              {skill}
-            </SkillTag>
-          ))}
-        </div>
-      </section> */}
 
       {/* --- PROJECTS SECTION --- */}
       <section id="projects" className="mb-32">
@@ -240,7 +235,6 @@ export default function Home() {
                   <span className="font-mono text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300">
                     {proj.period}
                   </span>
-                  {/* @ts-ignore */}
                   {proj.isPrivate ? (
                     <div className="flex items-center gap-1 px-3 py-1.5 bg-slate-100 text-slate-500 font-mono text-xs rounded-full border-2 border-slate-300 cursor-not-allowed opacity-80">
                       <Lock size={14} />
@@ -275,7 +269,9 @@ export default function Home() {
         />
         <div className="grid lg:grid-cols-2 gap-8">
           <div className="space-y-6">
-            {publicationsData.slice(0, 2).map((pub, idx) => (
+            {publicationsData
+              .slice(0, Math.ceil(publicationsData.length / 2))
+              .map((pub, idx) => (
               <StickyNote
                 key={idx}
                 color={publicationColors[idx % publicationColors.length]}
@@ -304,7 +300,9 @@ export default function Home() {
             ))}
           </div>
           <div className="space-y-6 lg:pt-10">
-            {publicationsData.slice(2).map((pub, idx) => (
+            {publicationsData
+              .slice(Math.ceil(publicationsData.length / 2))
+              .map((pub, idx) => (
               <StickyNote
                 key={idx}
                 color={publicationColors[(idx + 2) % publicationColors.length]}

@@ -19,7 +19,7 @@ export interface Project {
   title: string;
   tech: string;
   period: string;
-  link: string;
+  link?: string;
   desc: string;
   isPrivate?: boolean;
 }
