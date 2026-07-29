@@ -124,24 +124,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       ))}
 
-      <style>{`
-        .font-hand { fontFamily: 'Patrick Hand', cursive; }
-        .font-mono { fontFamily: 'Space Mono', monospace; }
-        @keyframes pop {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-100px) scale(1.5) rotate(20deg); opacity: 0; }
-        }
-        .animate-pop {
-            animation: pop 1s ease-out forwards;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .animate-pop {
-                animation: none;
-                opacity: 0;
-            }
-        }
-      `}</style>
-
       {/* BACKGROUND */}
       <div
         className="fixed inset-0 opacity-10 pointer-events-none z-0"
